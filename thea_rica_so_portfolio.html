@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thea Rica So — Virtual Assistant Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal: #0F6E56; --teal-light: #E1F5EE; --teal-mid: #1D9E75;
+    --amber: #BA7517; --amber-light: #FAEEDA;
+    --text-dark: #1a1a1a; --text-mid: #444441; --text-muted: #6b6b68;
+    --border: rgba(0,0,0,0.09); --bg: #faf9f6; --card-bg: #ffffff;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-dark); line-height: 1.6; font-size: 15px; }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem; background: var(--card-bg);
+    border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.15rem; color: var(--teal); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 13.5px; color: var(--text-mid); font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal); }
+
+  .hero {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    align-items: center; max-width: 980px; margin: 0 auto; padding: 5.5rem 2rem 4rem;
+  }
+  .hero-tag {
+    display: inline-block; background: var(--teal-light); color: var(--teal);
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 999px; margin-bottom: 1.2rem;
+  }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: 3.1rem; line-height: 1.1; margin-bottom: 1.2rem; }
+  .hero h1 em { font-style: italic; color: var(--teal); }
+  .hero-sub { font-size: 15.5px; color: var(--text-muted); line-height: 1.8; margin-bottom: 2rem; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal); color: #fff; padding: 12px 26px; border-radius: 8px;
+    font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #0c5c47; transform: translateY(-1px); }
+  .btn-secondary {
+    border: 1.5px solid var(--border); color: var(--text-mid); padding: 12px 26px;
+    border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+
+  .hero-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; }
+  .avail-badge {
+    display: inline-flex; align-items: center; gap: 6px; background: #eafaf3;
+    color: #0b7a49; font-size: 12px; font-weight: 500; padding: 5px 12px;
+    border-radius: 999px; margin-bottom: 1.2rem;
+  }
+  .dot-green { width: 7px; height: 7px; border-radius: 50%; background: #1D9E75; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .hero-avatar {
+    width: 72px; height: 72px; border-radius: 50%; background: var(--teal-light);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: 1.7rem; color: var(--teal); margin-bottom: 1rem;
+  }
+  .hero-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 3px; }
+  .hero-card > p { font-size: 13px; color: var(--text-muted); margin-bottom: 1.25rem; }
+  .meta-row { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.25rem; }
+  .meta-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-muted); }
+  .meta-icon { color: var(--teal); flex-shrink: 0; }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-box { background: var(--bg); border-radius: 10px; padding: 12px 14px; }
+  .stat-box .num { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: var(--teal); line-height: 1; }
+  .stat-box .lbl { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+
+  section { max-width: 980px; margin: 0 auto; padding: 4rem 2rem; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.5rem; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 2.1rem; margin-bottom: 0.5rem; }
+  .section-desc { font-size: 14.5px; color: var(--text-muted); max-width: 520px; line-height: 1.7; margin-bottom: 2.5rem; }
+  .divider { border: none; border-top: 1px solid var(--border); max-width: 980px; margin: 0 auto; }
+
+  .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .service-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.5rem; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.06); }
+  .service-icon {
+    width: 38px; height: 38px; border-radius: 9px; background: var(--teal-light);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 0.9rem; color: var(--teal);
+  }
+  .service-card h4 { font-size: 14.5px; font-weight: 600; margin-bottom: 8px; }
+  .service-card ul { list-style: none; }
+  .service-card ul li { font-size: 13px; color: var(--text-muted); padding: 3px 0; display: flex; gap: 8px; }
+  .service-card ul li::before { content: '—'; color: var(--teal-mid); font-size: 11px; margin-top: 3px; flex-shrink: 0; }
+
+  .wins-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.25rem; }
+  .win-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem; }
+  .win-num { font-family: 'DM Serif Display', serif; font-size: 2.4rem; color: var(--teal); line-height: 1; margin-bottom: 4px; }
+  .win-title { font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+  .win-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+  .story-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .story-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; }
+  .story-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--amber); background: var(--amber-light); padding: 3px 10px;
+    border-radius: 999px; display: inline-block; margin-bottom: 0.75rem;
+  }
+  .story-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .story-card p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+  .about-body { font-size: 14.5px; color: var(--text-muted); line-height: 1.8; }
+  .about-body p { margin-bottom: 1rem; }
+  .exp-item { display: flex; gap: 14px; margin-bottom: 1.25rem; }
+  .exp-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); margin-top: 5px; flex-shrink: 0; }
+  .exp-item h5 { font-size: 13.5px; font-weight: 600; margin-bottom: 2px; }
+  .exp-item p { font-size: 12.5px; color: var(--text-muted); }
+
+  .tools-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tool-pill { background: var(--card-bg); border: 1px solid var(--border); border-radius: 999px; padding: 6px 15px; font-size: 13px; color: var(--text-mid); font-weight: 500; }
+
+  .testimonial-placeholder {
+    background: var(--card-bg); border: 1.5px dashed var(--border); border-radius: 14px;
+    padding: 2rem; text-align: center; color: var(--text-muted); font-size: 14px;
+    font-style: italic;
+  }
+
+  .cta-wrap { padding: 0 2rem 4rem; }
+  .cta-section { background: var(--teal); border-radius: 20px; padding: 3.5rem 2.5rem; text-align: center; max-width: 940px; margin: 0 auto; }
+  .cta-section h2 { font-family: 'DM Serif Display', serif; font-size: 2.2rem; color: #fff; margin-bottom: 0.75rem; }
+  .cta-section p { color: rgba(255,255,255,0.82); font-size: 15px; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-white { background: #fff; color: var(--teal); padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; transition: transform 0.15s; }
+  .btn-white:hover { transform: translateY(-1px); }
+  .btn-outline-white { border: 1.5px solid rgba(255,255,255,0.5); color: #fff; padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; transition: border-color 0.2s; }
+  .btn-outline-white:hover { border-color: #fff; }
+  .cta-note { margin-top: 1.25rem; font-size: 13px; color: rgba(255,255,255,0.6); }
+
+  footer { text-align: center; padding: 2rem; font-size: 12.5px; color: var(--text-muted); border-top: 1px solid var(--border); }
+
+  @media (max-width: 700px) {
+    .hero { grid-template-columns: 1fr; padding: 2.5rem 1.25rem 2rem; }
+    .hero h1 { font-size: 2.3rem; }
+    .services-grid, .story-cards, .about-grid, .wins-grid { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Thea Rica So</span>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#wins">Results</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" style="color:var(--teal);font-weight:600">Work with me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <span class="hero-tag">Virtual Assistant · Philippines</span>
+    <h1>Your operations, <em>finally</em> running smoothly</h1>
+    <p class="hero-sub">I help busy business owners stay organized, save time, improve workflows, and handle day-to-day operations smoothly — through reliable executive support and AI-powered systems.</p>
+    <div class="hero-cta">
+      <a href="mailto:thearicaso@gmail.com" class="btn-primary">Work with me</a>
+      <a href="#wins" class="btn-secondary">See my results →</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="avail-badge"><span class="dot-green"></span> Available for new clients</div>
+    <div class="hero-avatar">T</div>
+    <h3>Thea Rica So</h3>
+    <p>Executive VA · Project & Ops Support · AI Workflows</p>
+    <hr style="border:none;border-top:1px solid var(--border);margin-bottom:1.25rem;" />
+    <div class="meta-row">
+      <div class="meta-item">
+        <svg class="meta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Quezon City, Philippines (PHT)
+      </div>
+      <div class="meta-item">
+        <svg class="meta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+        6+ years admin & operations experience
+      </div>
+      <div class="meta-item">
+        <svg class="meta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Civil Service Eligible · Law Student (JD)
+      </div>
+      <div class="meta-item">
+        <svg class="meta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        English · Filipino · Bisaya · Bicol
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-box"><div class="num">20×</div><div class="lbl">Ad spend ROI</div></div>
+      <div class="stat-box"><div class="num">6+</div><div class="lbl">Years experience</div></div>
+      <div class="stat-box"><div class="num">4</div><div class="lbl">Languages spoken</div></div>
+      <div class="stat-box"><div class="num">100%</div><div class="lbl">Remote-ready</div></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I offer</div>
+  <h2 class="section-title">Services built for busy operators</h2>
+  <p class="section-desc">Whether you're a coach, e-commerce founder, or real estate professional — I handle the operational load so you can focus on growing your business.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <h4>Executive & Calendar Management</h4>
+      <ul>
+        <li>Calendar scheduling & appointment setting</li>
+        <li>Email inbox management & triage</li>
+        <li>Meeting prep, notes & follow-ups</li>
+        <li>Travel coordination & logistics</li>
+        <li>Report drafting & document management</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <h4>Customer Support Systems</h4>
+      <ul>
+        <li>Chat & email support setup and management</li>
+        <li>AI-powered chatbot flows (Facebook, Instagram)</li>
+        <li>Customer records & CRM maintenance</li>
+        <li>Escalation handling & issue resolution</li>
+        <li>FAQ documentation & knowledge base building</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <h4>Project & Operations Management</h4>
+      <ul>
+        <li>Task & project tracking (Notion, Trello)</li>
+        <li>SOP creation & process documentation</li>
+        <li>Supplier sourcing & vendor coordination</li>
+        <li>Inventory tracking & reporting</li>
+        <li>Data entry, file organization & compliance</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+      </div>
+      <h4>AI-Powered Workflows & Automation</h4>
+      <ul>
+        <li>AI tool integration (ChatGPT, Gemini, systeme.io)</li>
+        <li>Automated messaging & response flows</li>
+        <li>Order intake systems (JotForm + automation)</li>
+        <li>Income, expense & finance tracking dashboards</li>
+        <li>Social media content scheduling</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- RESULTS -->
+<section id="wins">
+  <div class="section-label">Proof of work</div>
+  <h2 class="section-title">Results I've delivered</h2>
+  <p class="section-desc">Real outcomes across government, e-commerce, and executive support — not just tasks completed, but problems actually solved.</p>
+  <div class="wins-grid">
+    <div class="win-card">
+      <div class="win-num">20×</div>
+      <div class="win-title">Return on Ad Spend</div>
+      <div class="win-desc">Planned and launched targeted Facebook ads for Macro Eats Manila with precise audience and location targeting — achieving 20× return on ad spend.</div>
+    </div>
+    <div class="win-card">
+      <div class="win-num">0</div>
+      <div class="win-title">Missed Orders</div>
+      <div class="win-desc">Built a JotForm-based order intake system that eliminated missed customer orders and removed the need for manual follow-up messaging.</div>
+    </div>
+    <div class="win-card">
+      <div class="win-num">24/7</div>
+      <div class="win-title">Automated Customer Response</div>
+      <div class="win-desc">Set up AI-powered Facebook and Instagram chat flows to respond to inquiries instantly — even outside business hours.</div>
+    </div>
+  </div>
+  <div class="story-cards">
+    <div class="story-card">
+      <span class="story-tag">DOTr — Government Project</span>
+      <h4>Turned a chaotic filing system into a compliance asset</h4>
+      <p>At the Department of Transportation, I reorganized their Google Drive structure, created client trackers with submission timelines, and built document templates that kept the Metro Manila Subway Project team on schedule and audit-ready.</p>
+    </div>
+    <div class="story-card">
+      <span class="story-tag">Macro Eats Manila — E-commerce</span>
+      <h4>Built a full business operations system from the ground up</h4>
+      <p>As the owner and operator of a health food brand, I single-handedly set up order management, income & expense tracking, customer records, supplier coordination, social media scheduling, and AI-automated customer messaging — running operations end-to-end with zero additional staff.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About me</div>
+  <h2 class="section-title">The person behind the systems</h2>
+  <div class="about-grid">
+    <div class="about-body">
+      <p>I'm Thea Rica, a Virtual Assistant based in Quezon City, Philippines with 6+ years of experience in administrative support, project coordination, and operations management. I'm also a law student and a food business owner — so I understand firsthand what it means to juggle a hundred things at once.</p>
+      <p>I don't just complete tasks — I build systems that keep your business running smoothly even when you're not watching. My background spans government documentation compliance, executive support, remote customer service, and running my own e-commerce brand from scratch.</p>
+      <p>I work best with founders and business owners who are ready to delegate and scale — people who want a VA who thinks like an operator, not just an assistant.</p>
+    </div>
+    <div>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div><h5>Project Evaluation Officer — DOTr</h5><p>Nov 2024 – Apr 2025 · Metro Manila Subway Project stakeholder coordination, legal document processing, compliance filing</p></div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div><h5>Executive Assistant — Happy Scoops & Swirls Inc.</h5><p>Jan 2024 – Jul 2024 · Calendar management, logistics, stakeholder communication, marketing operations</p></div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div><h5>Customer Support Rep (Remote) — Seek</h5><p>Nov 2020 – Dec 2023 · SaaS chat & email support, bug escalation, FAQ systems, beta testing</p></div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div><h5>Field & Phone Interviewer — Dev. Academy of the Philippines</h5><p>Jan 2018 – Dec 2024 · Survey management, data analysis, policy reporting</p></div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div><h5>Founder & Operator — Macro Eats Manila</h5><p>Ongoing · Full-stack operations: orders, inventory, suppliers, marketing, finance, customer experience</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-label">Tech stack</div>
+  <h2 class="section-title">Tools I work with</h2>
+  <p class="section-desc">Comfortable with the tools your business already uses — and quick to learn new ones.</p>
+  <div class="tools-wrap">
+    <span class="tool-pill">Google Workspace</span>
+    <span class="tool-pill">Notion</span>
+    <span class="tool-pill">Trello</span>
+    <span class="tool-pill">Slack</span>
+    <span class="tool-pill">JotForm</span>
+    <span class="tool-pill">Canva</span>
+    <span class="tool-pill">systeme.io</span>
+    <span class="tool-pill">ChatGPT / OpenAI</span>
+    <span class="tool-pill">Google Gemini</span>
+    <span class="tool-pill">Facebook Ads Manager</span>
+    <span class="tool-pill">Meta Business Suite</span>
+    <span class="tool-pill">Google Drive</span>
+    <span class="tool-pill">Google Sheets</span>
+    <span class="tool-pill">Zoom / Google Meet</span>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="section-label">What clients say</div>
+  <h2 class="section-title">Testimonials</h2>
+  <div class="testimonial-placeholder">
+    ✦ Testimonials coming soon — currently accepting first clients. References available upon request.
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-wrap">
+  <div class="cta-section" id="contact">
+    <h2>Let's work together</h2>
+    <p>Open to part-time, full-time, and project-based arrangements. No commitment needed to start a conversation.</p>
+    <div class="cta-row">
+      <a href="mailto:thearicaso@gmail.com" class="btn-white">✉ thearicaso@gmail.com</a>
+      <a href="tel:+639617024232" class="btn-outline-white">📞 +63 961 702 4232</a>
+    </div>
+    <p class="cta-note">📍 Quezon City, Philippines · Available globally · Flexible timezone</p>
+  </div>
+</div>
+
+<footer>
+  © 2026 Thea Rica So &nbsp;·&nbsp; Virtual Assistant &nbsp;·&nbsp;
+  <a href="mailto:thearicaso@gmail.com" style="color:var(--teal);text-decoration:none">thearicaso@gmail.com</a>
+</footer>
+
+</body>
+</html>
